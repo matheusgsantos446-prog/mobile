@@ -1,0 +1,55 @@
+# 1. Entrada de dados e Inicialização
+# Utilizamos uma lista vazia para armazenar as tarefas
+tarefas = []
+
+print("--- Sistema de Gerenciamento de Tarefas ---")
+
+while True:
+    print("\nMenu:")
+    print("1. Adicionar tarefa")
+    print("2. Marcar tarefa como concluída")
+    print("3. Visualizar tarefas pendentes")
+    print("4. Sair")
+    
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        # Adição de novas tarefas
+        nova_tarefa = input("Digite a descrição da tarefa: ")
+        tarefas.append(nova_tarefa)
+        print(f"Tarefa '{nova_tarefa}' adicionada com sucesso!")
+
+    elif opcao == "2":
+        # 2. Processamento: Marcar como concluída (Remover da lista)
+        if not tarefas:
+            print("A lista está vazia.")
+        else:
+            print("\nTarefas pendentes:")
+            for i, tarefa in enumerate(tarefas):
+                print(f"{i + 1}. {tarefa}")
+            
+            try:
+                indice = int(input("Digite o número da tarefa concluída: ")) - 1
+                if 0 <= indice < len(tarefas):
+                    removida = tarefas.pop(indice)
+                    print(f"Tarefa '{removida}' marcada como concluída!")
+                else:
+                    print("Número inválido.")
+            except ValueError:
+                print("Por favor, digite um número válido.")
+
+    elif opcao == "3":
+        # 3. Saída de dados: Exibir lista
+        print("\n--- Lista de Tarefas Pendentes ---")
+        if not tarefas:
+            print("Nenhuma tarefa pendente.")
+        else:
+            # Uso de laço de repetição para percorrer a lista
+            for tarefa in tarefas:
+                print(f"- {tarefa}")
+
+    elif opcao == "4":
+        print("Saindo do sistema...")
+        break
+    else:
+        print("Opção inválida, tente novamente.")
